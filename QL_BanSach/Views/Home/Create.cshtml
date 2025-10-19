@@ -1,0 +1,62 @@
+﻿@model QL_BanSach.Models.Book
+
+@{
+    ViewData["Title"] = "Thêm sách mới";
+}
+
+<style>
+    .form-container {
+        max-width: 600px;
+        margin: auto;
+        padding: 20px;
+        background-color: #f7f7f7;
+        border-radius: 8px;
+    }
+    .form-group {
+        margin-bottom: 15px;
+    }
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+    .form-control {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+</style>
+
+<div class="form-container">
+    <h2 class="text-center">Thêm sách mới</h2>
+    <hr />
+
+    <form asp-action="Create" method="post">
+        <div class="form-group">
+            <label asp-for="TenSach" class="control-label">Tên sách</label>
+            <input asp-for="TenSach" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label asp-for="GiaBan" class="control-label">Giá bán</label>
+            <input asp-for="GiaBan" class="form-control" type="number" />
+        </div>
+        <div class="form-group">
+            <label asp-for="MoTa" class="control-label">Mô tả</label>
+            <textarea asp-for="MoTa" class="form-control" rows="4"></textarea>
+        </div>
+        <div class="form-group">
+            <label asp-for="AnhBia" class="control-label">Tên file ảnh bìa</label>
+            <input asp-for="AnhBia" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label asp-for="SoLuongTon" class="control-label">Số lượng tồn</label>
+            <input asp-for="SoLuongTon" class="form-control" type="number" />
+        </div>
+
+        <div class="form-group mt-3">
+            <input type="submit" value="Thêm mới" class="btn btn-success" />
+            <a asp-action="Books" class="btn btn-secondary">Hủy</a>
+        </div>
+    </form>
+</div>

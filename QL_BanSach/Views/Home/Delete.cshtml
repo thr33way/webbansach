@@ -1,0 +1,38 @@
+﻿@model QL_BanSach.Models.Book
+
+@{
+    ViewData["Title"] = "Xác nhận xóa";
+}
+
+<div class="container mt-5">
+    <div class="alert alert-danger">
+        <h2 class="text-center">Bạn có chắc chắn muốn xóa cuốn sách này không?</h2>
+        <p class="text-center">Hành động này không thể hoàn tác.</p>
+    </div>
+
+    <div>
+        <h4>Thông tin sách</h4>
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-2">
+                Tên sách
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.TenSach)
+            </dd>
+            <dt class="col-sm-2">
+                Giá bán
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.GiaBan)
+            </dd>
+        </dl>
+
+        <form asp-action="Delete" method="post">
+            @* Input ẩn để gửi id đi khi submit *@
+            <input type="hidden" asp-for="MaSach" />
+            <input type="submit" value="Xóa ngay" class="btn btn-danger" /> |
+            <a asp-action="Edit" asp-route-id="@Model.MaSach">Hủy</a>
+        </form>
+    </div>
+</div>
